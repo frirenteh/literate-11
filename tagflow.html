@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Tagflow — Mobile App</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100vh; font-family: -apple-system, "SF Pro Text", "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+    body { background: #EEF1F7; }
+
+    @keyframes tf-pulse {
+      0% { transform: scale(1); opacity: 0.6; }
+      80%, 100% { transform: scale(2.2); opacity: 0; }
+    }
+    @keyframes tf-bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+      40% { transform: translateY(-6px); opacity: 1; }
+    }
+    @keyframes tf-fade-up {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes tf-float {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(-12px, 18px); }
+    }
+    @keyframes tf-slide-in {
+      from { transform: translateX(-50%) scaleX(0.3); opacity: 0; }
+      to { transform: translateX(-50%) scaleX(1); opacity: 1; }
+    }
+    @keyframes tf-check-pop {
+      0% { transform: scale(0.3); opacity: 0; }
+      60% { transform: scale(1.15); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes tf-draw {
+      from { stroke-dasharray: 1000; stroke-dashoffset: 1000; }
+      to { stroke-dasharray: 1000; stroke-dashoffset: 0; }
+    }
+
+    /* canvas layout */
+    .canvas { padding: 56px 32px 80px; min-height: 100vh; background: linear-gradient(180deg, #EEF1F7 0%, #DDE3F0 100%); }
+    .canvas-head { max-width: 1200px; margin: 0 auto 40px; }
+    .canvas-head h1 { margin: 0; font-size: 36px; font-weight: 800; color: #0F172A; letter-spacing: -1px; }
+    .canvas-head p { margin: 8px 0 0; font-size: 16px; color: #64748B; max-width: 640px; line-height: 1.5; }
+    .grid { display: grid; gap: 28px; max-width: 1500px; margin: 0 auto; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+    .frame-card { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+    .frame-label { font-size: 13px; font-weight: 600; color: #64748B; letter-spacing: 0.4px; text-transform: uppercase; }
+    .frame-name { font-size: 18px; font-weight: 700; color: #0F172A; letter-spacing: -0.3px; }
+
+    .section { max-width: 1500px; margin: 0 auto 60px; }
+    .section-title { font-size: 22px; font-weight: 800; color: #0F172A; margin: 0 0 6px; letter-spacing: -0.4px; }
+    .section-sub { font-size: 14px; color: #64748B; margin: 0 0 24px; }
+
+    .variant-tabs { display: flex; gap: 8px; max-width: 1500px; margin: 0 auto 24px; flex-wrap: wrap; }
+    .variant-tabs button {
+      padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(15,23,42,0.08);
+      background: #fff; color: #64748B; font-weight: 600; font-size: 14px; cursor: pointer;
+      font-family: inherit; transition: all .2s;
+    }
+    .variant-tabs button.active {
+      background: #0F172A; color: #fff; border-color: #0F172A;
+    }
+
+    /* hide scrollbars on phone scroll containers */
+    *::-webkit-scrollbar { display: none; }
+    * { scrollbar-width: none; }
+  </style>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="theme.jsx"></script>
+  <script type="text/babel" src="icons.jsx"></script>
+  <script type="text/babel" src="device.jsx"></script>
+  <script type="text/babel" src="brand.jsx"></script>
+  <script type="text/babel" src="ui.jsx"></script>
+  <script type="text/babel" src="nav.jsx"></script>
+  <script type="text/babel" src="screens-1.jsx"></script>
+  <script type="text/babel" src="screens-2.jsx"></script>
+  <script type="text/babel" src="screens-3.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+
+  <script type="text/babel">
+    const SCREEN_LIST = [
+      { id: 'splash', name: '01 Splash' },
+      { id: 'onboarding', name: '02 Onboarding' },
+      { id: 'login', name: '03 Login' },
+      { id: 'home', name: '04 Dashboard' },
+      { id: 'analytics', name: '05 Analytics' },
+      { id: 'company', name: '06 Компания' },
+      { id: 'tasks', name: '07 Чек-лист' },
+      { id: 'video', name: '08 Видеозвонок' },
+      { id: 'profile', name: '09 Профиль' },
